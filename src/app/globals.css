@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@fontsource/syne/500.css";
+@import "@fontsource/syne/600.css";
+@import "@fontsource/jost/400.css";
+@import "@fontsource/jost/500.css";
+@import "@fontsource/jost/600.css";
+
+:root {
+  --warm-ivory: #faf7f2;
+  --soft-parchment: #f4efe5;
+  --white-asparagus: #e1dbc9;
+  --aubergine-gleam: #301728;
+  --warm-oat-line: #ddd4c2;
+  --raw-hemp: #b8ac96;
+  --muted-plum: #543a4b;
+  --dusted-fig: #755f6d;
+  --pickled-beet: #4d243d;
+  --pressed-beet: #63304f;
+  --blush-linen: #ede1e7;
+  --pine-grove: #223631;
+  --lifted-moss: #546652;
+  --sage-mist: #e2e7df;
+  --deep-sage: #3f6249;
+  --warm-ochre: #9c6b2f;
+  --madder-crimson: #8e353a;
+  --font-syne: "Syne";
+  --font-jost: "Jost";
+}
+
+@theme inline {
+  --color-warm-ivory: var(--warm-ivory);
+  --color-soft-parchment: var(--soft-parchment);
+  --color-white-asparagus: var(--white-asparagus);
+  --color-aubergine-gleam: var(--aubergine-gleam);
+  --color-warm-oat-line: var(--warm-oat-line);
+  --color-raw-hemp: var(--raw-hemp);
+  --color-muted-plum: var(--muted-plum);
+  --color-dusted-fig: var(--dusted-fig);
+  --color-pickled-beet: var(--pickled-beet);
+  --color-pressed-beet: var(--pressed-beet);
+  --color-blush-linen: var(--blush-linen);
+  --color-pine-grove: var(--pine-grove);
+  --color-lifted-moss: var(--lifted-moss);
+  --color-sage-mist: var(--sage-mist);
+  --color-deep-sage: var(--deep-sage);
+  --color-warm-ochre: var(--warm-ochre);
+  --color-madder-crimson: var(--madder-crimson);
+
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--warm-ivory);
+  color: var(--aubergine-gleam);
+  scrollbar-color: var(--raw-hemp) var(--warm-ivory);
+  scroll-padding-block-start: 5rem;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--warm-ivory);
+  color: var(--aubergine-gleam);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  line-height: 1.6;
+  caret-color: var(--pickled-beet);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--pickled-beet);
+  color: var(--warm-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pickled-beet);
+  outline-offset: 3px;
+}
+
+[data-nav-theme="over-dark"] :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--warm-ivory);
+}
+
+/* Renders the transparent AlmaRise D Brand logo in luminous warm-ivory over dark surfaces */
+.almarise-logo-ivory {
+  filter: brightness(0) saturate(100%) invert(97%) sepia(8%) saturate(386%)
+    hue-rotate(334deg) brightness(101%) contrast(96%);
+}
+
+@keyframes almarise-marquee-left {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes almarise-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.hero-marquee-left {
+  animation: almarise-marquee-left 34s linear infinite;
+}
+
+.hero-marquee-right {
+  animation: almarise-marquee-right 38s linear infinite;
+}
+
+.hero-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
