@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
@@ -117,7 +117,6 @@ function computeHeroGeometry({ stageW, stageH }: StageDimensions): HeroGeometry 
 export function HeroClipReveal({ language }: HeroClipRevealProps) {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [isMarqueeRunning, setIsMarqueeRunning] = useState(true);
   const hero = COMING_SOON_COPY.hero;
 
   useEffect(() => {
@@ -128,28 +127,70 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      const visibilityTrigger = ScrollTrigger.create({
-        trigger: track,
-        start: "top bottom",
-        end: "bottom top",
-        onEnter: () => setIsMarqueeRunning(true),
-        onEnterBack: () => setIsMarqueeRunning(true),
-        onLeave: () => setIsMarqueeRunning(false),
-        onLeaveBack: () => setIsMarqueeRunning(false),
-      });
-
       // Desktop two-stage sequence:
       // Stage 1 (0.00 -> 0.26): Backgroundless Maria cutout glides upward in front of the Syne headline until her coral saree hem reaches the bottom.
-      // Stage 2 (0.26 -> 0.56): Lando Norris clip-path rectangle tightens & zooms into her eyes/hand while sunlit bokeh crossfades inside the window and marquee drifts behind.
+      // Stage 2 (0.26 -> 0.58): Lando Norris clip-path rectangle tightens & zooms into her eyes/hand while sunlit bokeh crossfades inside the window and kinetic Syne bands counter-scrub behind.
+      // Reading hold (0.58 -> 0.68): Kinetic bands and portrait hold calmly while reading settledStatement.
       // Stage 3 (0.68 -> 1.00): Receding depth curtain synced to #lines (-mt-[100svh]) rising over the stage.
       mm.add(
         "(min-width: 768px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)",
         () => {
-          const getGeo = () =>
-            computeHeroGeometry({
-              stageW: stage.clientWidth,
-              stageH: stage.clientHeight,
-            });
+          const transformTargets = stage.querySelectorAll<HTMLElement>(
+            "[data-hero-stage-inner], [data-hero-band-left], [data-hero-band-right], [data-hero-backdrop-headline], [data-hero-photo], [data-hero-scroll-cue]"
+          );
+          const clipTargets =
+            stage.querySelectorAll<HTMLElement>("[data-hero-clip]");
+          const opacityTargets = stage.querySelectorAll<HTMLElement>(
+            "[data-hero-sunlit-bg], [data-hero-cutout]"
+          );
+
+          const setWillChange = (active: boolean) => {
+            if (active) {
+              gsap.set(transformTargets, { willChange: "transform" });
+              gsap.set(clipTargets, { willChange: "clip-path" });
+              gsap.set(opacityTargets, { willChange: "opacity" });
+            } else {
+              gsap.set([transformTargets, clipTargets, opacityTargets], {
+                clearProps: "willChange",
+              });
+            }
+          };
+
+          setWillChange(true);
+
+          let lastW = Math.max(1, stage.clientWidth);
+          let lastH = Math.max(1, stage.clientHeight);
+          let cachedGeo = computeHeroGeometry({ stageW: lastW, stageH: lastH });
+
+          const recomputeGeometry = () => {
+            const w = stage.clientWidth;
+            const h = stage.clientHeight;
+            if (w > 0 && h > 0) {
+              lastW = w;
+              lastH = h;
+              cachedGeo = computeHeroGeometry({ stageW: w, stageH: h });
+            }
+          };
+
+          ScrollTrigger.addEventListener("refreshInit", recomputeGeometry);
+
+          let resizeRaf = 0;
+          const stageResizeObserver = new ResizeObserver((entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            const nextW = Math.round(entry.contentRect.width);
+            const nextH = Math.round(entry.contentRect.height);
+            if (nextW > 0 && nextH > 0 && (nextW !== lastW || nextH !== lastH)) {
+              lastW = nextW;
+              lastH = nextH;
+              cachedGeo = computeHeroGeometry({ stageW: nextW, stageH: nextH });
+              window.cancelAnimationFrame(resizeRaf);
+              resizeRaf = window.requestAnimationFrame(() => {
+                ScrollTrigger.refresh();
+              });
+            }
+          });
+          stageResizeObserver.observe(stage);
 
           const tl = gsap.timeline({
             scrollTrigger: {
@@ -158,6 +199,7 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
               end: "bottom bottom",
               scrub: 0.45,
               invalidateOnRefresh: true,
+              onToggle: (self) => setWillChange(self.isActive),
             },
           });
 
@@ -192,13 +234,13 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
             "[data-hero-photo]",
             {
               x: 0,
-              y: () => getGeo().openY,
+              y: () => cachedGeo.openY,
               scale: 1,
               transformOrigin: "0 0",
             },
             {
               x: 0,
-              y: () => getGeo().bottomReachedY,
+              y: () => cachedGeo.bottomReachedY,
               scale: 1,
               ease: "none",
               duration: 0.26,
@@ -217,7 +259,7 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
             0.16
           );
 
-          // --- STAGE 2: Lando Norris clip-path zoom once reached the bottom (0.26 -> 0.56) ---
+          // --- STAGE 2: Lando Norris clip-path zoom once reached the bottom (0.26 -> 0.58) ---
 
           // Full-viewport stage clips smoothly down into the centered close-up portrait rectangle
           tl.fromTo(
@@ -227,7 +269,7 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
             },
             {
               clipPath: () => {
-                const g = getGeo();
+                const g = cachedGeo;
                 return `inset(${g.endTop.toFixed(1)}px ${g.endRight.toFixed(1)}px ${g.endBottom.toFixed(1)}px ${g.endLeft.toFixed(1)}px round 2px)`;
               },
               ease: "power2.inOut",
@@ -241,14 +283,14 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
             "[data-hero-photo]",
             {
               x: 0,
-              y: () => getGeo().bottomReachedY,
+              y: () => cachedGeo.bottomReachedY,
               scale: 1,
               transformOrigin: "0 0",
             },
             {
-              x: () => getGeo().endDeltaX,
-              y: () => getGeo().endY,
-              scale: () => getGeo().endScale,
+              x: () => cachedGeo.endDeltaX,
+              y: () => cachedGeo.endY,
+              scale: () => cachedGeo.endScale,
               transformOrigin: "0 0",
               ease: "power2.inOut",
               duration: 0.3,
@@ -272,19 +314,34 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
             0.48
           );
 
-          // Soften the Stage 1 crown spotlight so the counter-drifting marquee bands command the aubergine ground
+          // Soften the Stage 1 crown spotlight so the counter-scrubbing Syne display bands command the aubergine ground
           tl.to(
             "[data-hero-crown-glow]",
             { opacity: 0.35, ease: "power2.out", duration: 0.24 },
             0.28
           );
 
-          // Fade in autonomous horizontal marquee bands behind the tightening portrait frame
+          // Reveal and scroll-scrub the two horizontal Syne display bands in opposite directions during Stage 2,
+          // settling calmly before the reading hold (0.58 -> 0.68) so nothing competes with reading settledStatement
           tl.fromTo(
-            "[data-hero-marquee-wrap]",
+            "[data-hero-bands-wrap]",
             { opacity: 0 },
             { opacity: 1, ease: "power2.out", duration: 0.22 },
-            0.33
+            0.31
+          );
+
+          tl.fromTo(
+            "[data-hero-band-left]",
+            { xPercent: -4 },
+            { xPercent: -20, ease: "none", duration: 0.32 },
+            0.26
+          );
+
+          tl.fromTo(
+            "[data-hero-band-right]",
+            { xPercent: -24 },
+            { xPercent: -8, ease: "none", duration: 0.32 },
+            0.26
           );
 
           // Settled editorial statement rises cleanly below the centered face window
@@ -315,12 +372,18 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
             { opacity: 0.55, ease: "none", duration: 0.32 },
             0.68
           );
+
+          return () => {
+            window.cancelAnimationFrame(resizeRaf);
+            stageResizeObserver.disconnect();
+            ScrollTrigger.removeEventListener("refreshInit", recomputeGeometry);
+            setWillChange(false);
+          };
         },
         track
       );
 
       return () => {
-        visibilityTrigger.kill();
         mm.revert();
       };
     }, track);
@@ -332,6 +395,9 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
     const track = trackRef.current;
     if (!track) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     const isDesktopReveal = window.matchMedia(
       "(min-width: 768px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)"
     ).matches;
@@ -343,7 +409,10 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
       window.scrollTo({ top: revealTargetY, behavior: "smooth" });
     } else {
       const next = document.getElementById("lines");
-      next?.scrollIntoView({ behavior: "smooth", block: "start" });
+      next?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
     }
   };
 
@@ -358,32 +427,30 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
       {/* Sticky full-viewport stage on desktop; static cutout editorial cover on compact mobile or reduced motion */}
       <div
         ref={stageRef}
-        className="relative h-[100svh] min-h-[580px] w-full overflow-hidden bg-aubergine-gleam md:sticky md:top-0 md:min-h-0 motion-reduce:md:relative [@media(max-height:500px)]:md:relative"
+        className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-aubergine-gleam md:sticky md:top-0 md:min-h-0 motion-reduce:md:relative [@media(max-height:500px)]:md:relative"
       >
         <div
           data-hero-stage-inner
-          className="relative h-full w-full will-change-transform"
+          className="relative flex h-full w-full flex-col justify-between md:block"
         >
-          {/* Layer 1 (z-10): Continuous dark aubergine-gleam world + warm crown backlight + Stage 2 marquee & settled copy */}
+          {/* Layer 1 (z-10): Continuous dark aubergine-gleam world + warm crown backlight + Stage 2 kinetic bands & settled copy */}
           <div className="absolute inset-0 z-10 flex flex-col justify-between bg-aubergine-gleam">
             <div
               data-hero-crown-glow
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_44%_at_50%_54%,rgba(156,107,47,0.24)_0%,rgba(99,48,79,0.52)_45%,rgba(48,23,40,0)_76%)] md:bg-[radial-gradient(ellipse_46%_40%_at_50%_42%,rgba(156,107,47,0.24)_0%,rgba(99,48,79,0.52)_45%,rgba(48,23,40,0)_76%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_44%_at_50%_58%,color-mix(in_srgb,var(--warm-ochre)_24%,transparent)_0%,color-mix(in_srgb,var(--pressed-beet)_52%,transparent)_45%,transparent_76%)] md:bg-[radial-gradient(ellipse_46%_40%_at_50%_42%,color-mix(in_srgb,var(--warm-ochre)_24%,transparent)_0%,color-mix(in_srgb,var(--pressed-beet)_52%,transparent)_45%,transparent_76%)]"
             />
 
-            {/* Autonomous continuous horizontal marquee bands revealed behind the centered Lando Norris window in Stage 2 */}
+            {/* Scroll-scrubbed counter-moving horizontal Syne display bands revealed behind the centered window in Stage 2 */}
             <div
-              data-hero-marquee-wrap
+              data-hero-bands-wrap
               aria-hidden="true"
               className="pointer-events-none relative my-auto hidden flex-col gap-3 overflow-hidden opacity-0 select-none md:flex motion-reduce:hidden [@media(max-height:500px)]:hidden"
             >
               <div className="overflow-hidden">
                 <div
-                  data-hero-marquee-left
-                  className={`hero-marquee-left flex w-max will-change-transform whitespace-nowrap font-display text-[clamp(3.1rem,6.8vw,5.75rem)] font-semibold leading-[1.16] tracking-[-0.02em] text-warm-ivory/90 ${
-                    isMarqueeRunning ? "" : "hero-marquee-paused"
-                  }`}
+                  data-hero-band-left
+                  className="flex w-max whitespace-nowrap font-display text-[clamp(3.1rem,6.8vw,5.75rem)] font-semibold leading-[1.16] tracking-[-0.02em] text-warm-ivory/90"
                 >
                   <div className="flex shrink-0">
                     <span className="pr-8">{hero.marqueeTop[language]}</span>
@@ -398,10 +465,8 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
 
               <div className="overflow-hidden">
                 <div
-                  data-hero-marquee-right
-                  className={`hero-marquee-right flex w-max will-change-transform whitespace-nowrap font-display text-[clamp(3.1rem,6.8vw,5.75rem)] font-semibold leading-[1.16] tracking-[-0.02em] text-white-asparagus/30 ${
-                    isMarqueeRunning ? "" : "hero-marquee-paused"
-                  }`}
+                  data-hero-band-right
+                  className="flex w-max whitespace-nowrap font-display text-[clamp(3.1rem,6.8vw,5.75rem)] font-semibold leading-[1.16] tracking-[-0.02em] text-white-asparagus/30"
                 >
                   <div className="flex shrink-0">
                     <span className="pr-8">{hero.marqueeBottom[language]}</span>
@@ -420,18 +485,18 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
               data-hero-settled
               className="invisible relative z-30 mx-auto hidden max-w-2xl flex-col items-center px-6 pb-8 text-center opacity-0 md:flex lg:pb-12 motion-reduce:hidden [@media(max-height:500px)]:hidden"
             >
-              <p className="max-w-[52ch] text-base leading-relaxed text-warm-ivory/92 lg:text-lg">
+              <p className="max-w-[52ch] text-pretty text-base leading-relaxed text-warm-ivory/92 lg:text-lg">
                 {hero.settledStatement[language]}
               </p>
             </div>
           </div>
 
-          {/* Layer 2 (z-[15]): Stage 1 sculptural Syne display headline set behind Maria's sunlit hair crown */}
+          {/* Layer 2 (z-[15]): Stage 1 sculptural Syne display headline (flex-stacked above mobile cutout on <768px; backdrop on md+) */}
           <div
             data-hero-backdrop-headline
-            className="pointer-events-none absolute inset-x-0 top-0 z-[15] flex justify-center px-5 pt-24 text-center sm:px-8 sm:pt-28 md:pt-[clamp(4.25rem,8.5svh,6rem)] lg:px-10 will-change-transform"
+            className="pointer-events-none relative z-[15] flex shrink-0 justify-center px-5 pt-[clamp(5rem,11svh,6.75rem)] text-center sm:px-8 sm:pt-24 md:absolute md:inset-x-0 md:top-0 md:pt-[clamp(4.25rem,8.5svh,6rem)] lg:px-10"
           >
-            <h1 className="mx-auto max-w-[13.5ch] text-balance font-display text-[clamp(2.35rem,8.4vw,3.35rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-warm-ivory md:text-[clamp(3.25rem,5.8vw,5.25rem)]">
+            <h1 className="mx-auto max-w-[14.5ch] text-balance font-display text-[clamp(1.95rem,8.2vw,3.15rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-warm-ivory md:max-w-[13.5ch] md:text-[clamp(3.25rem,5.8vw,5.25rem)]">
               {hero.headline[language]}
             </h1>
           </div>
@@ -439,11 +504,11 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
           {/* Layer 3A (z-20, Desktop): Cutout garment glide -> Lando Norris sunlit face clip-path zoom */}
           <div
             data-hero-clip
-            className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden will-change-[clip-path] md:block [clip-path:inset(0px_0px_0px_0px_round_0px)]"
+            className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden md:block [clip-path:inset(0px_0px_0px_0px_round_0px)]"
           >
             <div
               data-hero-photo
-              className="absolute top-0 left-[calc(50%-min(45.5%,34svh))] aspect-[2000/2984] w-[min(91%,68svh)] origin-top-left [transform:translateY(18svh)] will-change-transform"
+              className="absolute top-0 left-[calc(50%-min(45.5%,34svh))] aspect-[2000/2984] w-[min(91%,68svh)] origin-top-left [transform:translateY(18svh)]"
             >
               {/* Original sunlit bokeh layer (hidden during Stage 1 cutout glide; crossfades in inside the Stage 2 clip rectangle) */}
               <Image
@@ -454,7 +519,7 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
                 fill
                 preload
                 sizes="(min-width: 768px) 75vw, 100vw"
-                className="object-cover object-center opacity-0 will-change-[opacity]"
+                className="object-cover object-center opacity-0"
               />
 
               {/* Pixel-aligned 2000x2984 transparent cutout of Maria wearing the coral & gold AlmaRise D Reborn piece */}
@@ -465,20 +530,20 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
                 fill
                 preload
                 sizes="(min-width: 768px) 75vw, 100vw"
-                className="object-cover object-center will-change-[opacity]"
+                className="object-cover object-center"
               />
             </div>
           </div>
 
-          {/* Layer 3B (z-20, Mobile): Static cutout editorial portrait anchored cleanly below the Syne headline */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center overflow-hidden md:hidden">
-            <div className="relative aspect-[2000/2984] w-[min(100vw,470px)] translate-y-[6%]">
+          {/* Layer 3B (z-20, Mobile): Static cutout editorial portrait stacked with guaranteed vertical breathing room below Syne h1 */}
+          <div className="pointer-events-none relative z-20 mt-2 flex min-h-0 flex-1 items-end justify-center overflow-hidden md:hidden">
+            <div className="relative h-full max-h-[560px] w-full max-w-[440px] translate-y-[4%]">
               <Image
                 src={hero.cutoutImage}
                 alt={hero.cutoutImageAlt[language]}
                 fill
                 preload
-                sizes="100vw"
+                sizes="(max-width: 767px) 100vw, 1px"
                 className="object-contain object-bottom"
               />
             </div>
@@ -494,7 +559,7 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
           {/* Layer 5 (z-30): Boxless bottom scroll cue button */}
           <div
             data-hero-scroll-cue
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-5 pb-6 sm:pb-7 md:pb-8 will-change-transform"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-5 pb-6 sm:pb-7 md:pb-8"
           >
             <button
               type="button"
@@ -531,7 +596,7 @@ export function HeroClipReveal({ language }: HeroClipRevealProps) {
 
       {/* Static editorial follow-up on compact mobile / reduced motion where sticky scroll reveal is omitted */}
       <div className="bg-aubergine-gleam px-5 py-14 text-center text-warm-ivory md:hidden motion-reduce:md:block [@media(max-height:500px)]:md:block">
-        <p className="mx-auto max-w-[46ch] text-base leading-relaxed text-warm-ivory/90">
+        <p className="mx-auto max-w-[46ch] text-pretty text-base leading-relaxed text-warm-ivory/90">
           {hero.settledStatement[language]}
         </p>
       </div>

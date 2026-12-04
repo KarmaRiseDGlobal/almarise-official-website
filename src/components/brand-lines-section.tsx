@@ -50,6 +50,7 @@ export const BrandLinesSection = memo(function BrandLinesSection({
   return (
     <section
       id="lines"
+      data-nav-surface="warm-ivory"
       aria-labelledby="lines-heading"
       className="relative z-20 bg-warm-ivory text-aubergine-gleam md:-mt-[100svh] motion-reduce:md:mt-0 [@media(max-height:500px)]:md:mt-0"
     >
@@ -69,7 +70,7 @@ export const BrandLinesSection = memo(function BrandLinesSection({
             <h3 className="text-balance font-display text-2xl font-semibold leading-[1.18] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl lg:text-4xl">
               {line.name}
             </h3>
-            <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-muted-plum sm:text-lg">
+            <p className="mt-4 max-w-[48ch] text-pretty text-base leading-relaxed text-muted-plum sm:text-lg">
               {line.summary[language]}
             </p>
           </div>

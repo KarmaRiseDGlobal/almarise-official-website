@@ -99,7 +99,7 @@ export function ComingSoonView({ language }: { language: SiteLanguage }) {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-pickled-beet focus:px-4 focus:py-2 focus:text-sm focus:text-warm-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-pickled-beet focus:px-4 focus:py-2 focus:text-sm focus:text-warm-ivory"
       >
         {copy.nav.skipToContent[language]}
       </a>
@@ -146,7 +146,7 @@ export function ComingSoonView({ language }: { language: SiteLanguage }) {
           <div
             id="early-list"
             data-nav-surface="white-asparagus"
-            className="relative z-10 mx-auto -mt-16 w-[92%] max-w-7xl scroll-mt-24 bg-white-asparagus px-6 py-10 text-aubergine-gleam sm:-mt-28 sm:w-[90%] sm:px-10 sm:py-14 lg:-mt-36 lg:px-14 lg:py-16"
+            className="relative z-10 mx-auto -mt-16 w-[92%] max-w-7xl bg-white-asparagus px-6 py-10 text-aubergine-gleam sm:-mt-28 sm:w-[90%] sm:px-10 sm:py-14 lg:-mt-36 lg:px-14 lg:py-16"
           >
             <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
@@ -156,7 +156,7 @@ export function ComingSoonView({ language }: { language: SiteLanguage }) {
                 >
                   {copy.form.heading[language]}
                 </h2>
-                <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-muted-plum sm:text-lg">
+                <p className="mt-4 max-w-[44ch] text-pretty text-base leading-relaxed text-muted-plum sm:text-lg">
                   {copy.form.lead[language]}
                 </p>
               </div>
