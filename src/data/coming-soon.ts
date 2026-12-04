@@ -308,8 +308,28 @@ export const COMING_SOON_COPY = {
       es: "Apúntate a la lista",
     },
     lead: {
-      en: "Leave your email and we will write as soon as the summer collection opens across Spain and the rest of Europe.",
-      es: "Déjanos tu correo y te avisaremos en cuanto salga la colección de verano en España y el resto de Europa.",
+      en: "Leave your email for the summer opening across Spain and the rest of Europe, or select boutique to discuss capsules for your shop.",
+      es: "Déjanos tu correo para la apertura de verano en España y el resto de Europa, o marca tienda si buscas piezas para tu comercio.",
+    },
+    audienceLegend: {
+      en: "Joining for",
+      es: "Me apunto para",
+    },
+    audiencePersonal: {
+      en: "Personal wardrobe",
+      es: "Uso personal",
+    },
+    audienceBoutique: {
+      en: "Boutique or store (B2B)",
+      es: "Tienda o comercio (B2B)",
+    },
+    shopNameLabel: {
+      en: "Shop or boutique name (optional)",
+      es: "Nombre de tu tienda o comercio (opcional)",
+    },
+    shopNamePlaceholder: {
+      en: "Your shop name",
+      es: "Nombre de tu tienda",
     },
     emailLabel: {
       en: "Email address",
@@ -319,17 +339,53 @@ export const COMING_SOON_COPY = {
       en: "you@example.com",
       es: "tu@correo.com",
     },
+    honeypotLabel: {
+      en: "Company website",
+      es: "Sitio web de la empresa",
+    },
     submitLabel: {
       en: "Join the list",
       es: "Apuntarme",
     },
+    submitBoutiqueLabel: {
+      en: "Send enquiry",
+      es: "Enviar consulta",
+    },
+    submittingLabel: {
+      en: "Sending...",
+      es: "Enviando...",
+    },
     emptyEmailError: {
       en: "Enter a valid email address so we know where to write.",
-      es: "Escribe un correo electrónico válido para poder avisarte.",
+      es: "Escribe un correo electrónico válido para poder responderte.",
+    },
+    networkError: {
+      en: "We could not reach the server right now. Please try again in a moment or write directly to hola@karmarisedglobal.com.",
+      es: "No hemos podido conectar con el servidor en este momento. Inténtalo de nuevo en unos segundos o escríbenos directamente a hola@karmarisedglobal.com.",
     },
     confirmed: {
-      en: "You are on the early list. Follow @almarisedbrand on Instagram for studio updates while we prepare the launch.",
-      es: "Ya estás en la lista de aviso. Puedes seguir a @almarisedbrand en Instagram mientras preparamos el lanzamiento.",
+      en: "You are on the early list. Follow @almarisedbrand on Instagram for studio updates from India while we prepare the launch.",
+      es: "Ya estás en la lista de aviso. Puedes seguir a @almarisedbrand en Instagram para ver avances desde nuestro estudio en la India mientras preparamos el lanzamiento.",
+    },
+    confirmedBoutique: {
+      en: "We have received your boutique enquiry. Alma will reply personally from hola@karmarisedglobal.com to discuss capsules for your shop.",
+      es: "Hemos recibido la consulta de tu comercio. Alma te responderá personalmente desde hola@karmarisedglobal.com para comentar opciones para tu tienda.",
+    },
+    privacyPrefix: {
+      en: "Used only for launch updates or wholesale replies. Read our ",
+      es: "Solo usamos tu correo para avisarte del lanzamiento o responder a tu comercio. Consulta la ",
+    },
+    privacyLinkLabel: {
+      en: "Privacy policy",
+      es: "Política de privacidad",
+    },
+    privacyHref: {
+      en: "/privacy-policy",
+      es: "/es/privacy-policy",
+    },
+    privacySuffix: {
+      en: ".",
+      es: ".",
     },
   },
   footer: {
