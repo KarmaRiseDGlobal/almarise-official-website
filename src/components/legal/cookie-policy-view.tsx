@@ -28,12 +28,12 @@ export function CookiePolicyView({ language }: { language: SiteLanguage }) {
       {/* 1. Zero tracking stance */}
       <section id="overview" className="bg-warm-ivory pb-16 sm:pb-20">
         <div className="mx-auto grid max-w-4xl gap-4 px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
             {isEs
               ? "1. Uso actual de cookies en AlmaRise D Brand"
               : "1. Current cookie usage on AlmaRise D Brand"}
           </h2>
-          <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+          <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
             {isEs
               ? "En esta fase de lanzamiento, el sitio web de AlmaRise D Brand no instala cookies publicitarias, rastreadores entre sitios ni cookies analíticas de terceros. La navegación entre inglés y español se gestiona directamente mediante rutas URL (/ y /es) sin necesidad de rastreo."
               : "During this launch preview phase, the AlmaRise D Brand website does not set behavioural advertising cookies, cross-site trackers, or third-party analytics cookies. Switching between English and Spanish operates directly via URL routes (/ and /es) without tracking."}
@@ -44,7 +44,7 @@ export function CookiePolicyView({ language }: { language: SiteLanguage }) {
       {/* 2. Technical inventory */}
       <section id="inventory" className="bg-soft-parchment py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-6 px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
             {isEs
               ? "2. Resumen técnico (LSSI-CE y AEPD)"
               : "2. Technical storage summary (LSSI-CE and AEPD)"}
@@ -117,8 +117,8 @@ export function CookiePolicyView({ language }: { language: SiteLanguage }) {
                   </span>
                 </dt>
                 <dd className="grid gap-1 text-muted-plum">
-                  <p>{item.purpose[language]}</p>
-                  <p>
+                  <p className="text-pretty">{item.purpose[language]}</p>
+                  <p className="text-pretty">
                     <strong className="text-aubergine-gleam">
                       {isEs ? "Tipo: " : "Type: "}
                     </strong>
@@ -139,12 +139,12 @@ export function CookiePolicyView({ language }: { language: SiteLanguage }) {
       <section className="bg-warm-ivory py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-14 px-5 sm:px-8">
           <div id="browser-settings" className="grid gap-5">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "3. Cómo gestionar o eliminar cookies en su navegador"
                 : "3. How to manage or delete cookies in your browser"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Usted puede permitir, bloquear o eliminar en cualquier momento las cookies y datos de sitios web desde la configuración de su navegador:"
                 : "You may allow, block, or delete cookies and site data at any time through your browser settings:"}
@@ -173,10 +173,10 @@ export function CookiePolicyView({ language }: { language: SiteLanguage }) {
           </div>
 
           <div id="updates" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs ? "4. Actualizaciones y contacto" : "4. Updates and contact"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Cuando se active la tienda online completa de AlmaRise D Brand, actualizaremos esta Política de cookies antes de incorporar cualquier cookie de carrito, pago o preferencia opcional. Si tiene cualquier duda, escríbanos a:"
                 : "When full e-commerce checkout launches on AlmaRise D Brand, we will update this Cookie Policy before introducing any basket, payment, or optional preference cookies. If you have questions, write to:"}

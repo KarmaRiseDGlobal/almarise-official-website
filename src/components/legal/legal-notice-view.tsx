@@ -55,7 +55,7 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
         className="bg-warm-ivory pb-16 sm:pb-20"
       >
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
             {isEs
               ? "1. Datos de la entidad jurídica registrada"
               : "1. Registered legal entity details"}
@@ -78,7 +78,7 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
                       {row.label[language]}
                     </th>
                     <td className="px-5 py-4 align-top leading-relaxed">
-                      <span className="block max-w-[58ch]">
+                      <span className="block max-w-[54ch]">
                         {renderFactValue(row, language)}
                       </span>
                     </td>
@@ -109,12 +109,12 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
         className="bg-soft-parchment py-16 sm:py-20"
       >
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
             {isEs
               ? "2. Dirección, representación y estructura operativa"
               : "2. Management, representation, and operational structure"}
           </h2>
-          <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted-plum">
+          <p className="mt-4 max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
             {isEs
               ? "Todos los pedidos futuros, acuerdos comerciales, ventas mayoristas B2B y facturas de AlmaRise D Brand son emitidos y suscritos por Karmarise Global LLP como única entidad jurídica contratante:"
               : "All commercial agreements, wholesale B2B orders, retail sales, and invoices for AlmaRise D Brand are issued and executed by Karmarise Global LLP as the sole legal contracting entity:"}
@@ -122,22 +122,22 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
 
           <div className="mt-10 grid gap-10 sm:grid-cols-2">
             <article className="grid content-start gap-2.5">
-              <h3 className="font-display text-xl font-medium leading-[1.3] tracking-[-0.01em] text-aubergine-gleam">
+              <h3 className="text-balance font-display text-xl font-medium leading-[1.3] tracking-[-0.01em] text-aubergine-gleam">
                 {isEs
                   ? "Shirish · Socio director y responsable de reclamaciones"
                   : "Shirish · Designated Partner and Grievance Officer"}
               </h3>
-              <p className="text-sm font-medium text-pickled-beet">
+              <p className="text-pretty text-sm font-medium text-pickled-beet">
                 {isEs
                   ? "India · Representación legal y operaciones en producción"
                   : "India · Legal representation and production operations"}
               </p>
-              <p className="max-w-[54ch] text-sm leading-relaxed text-muted-plum">
+              <p className="max-w-[54ch] text-pretty text-sm leading-relaxed text-muted-plum">
                 {isEs
                   ? "Abogado colegiado en el Bar Council de la India. Supervisa el cumplimiento societario de Karmarise Global LLP, los contratos escritos con proveedores y la verificación presencial de las unidades de producción en la India."
                   : "Registered Bar Council advocate in India. Oversees statutory governance of Karmarise Global LLP, supplier contracts, and in-person verification of production units across India."}
               </p>
-              <p className="text-sm text-aubergine-gleam">
+              <p className="text-pretty text-sm text-aubergine-gleam">
                 {isEs ? "Teléfono: " : "Phone: "}
                 <a
                   href={LEGAL_ENTITY.phoneIndiaHref}
@@ -149,22 +149,22 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
             </article>
 
             <article className="grid content-start gap-2.5">
-              <h3 className="font-display text-xl font-medium leading-[1.3] tracking-[-0.01em] text-aubergine-gleam">
+              <h3 className="text-balance font-display text-xl font-medium leading-[1.3] tracking-[-0.01em] text-aubergine-gleam">
                 {isEs
                   ? "Alma · Cofundadora y operaciones en Europa"
                   : "Alma · Co-Founder and European operations"}
               </h3>
-              <p className="text-sm font-medium text-pickled-beet">
+              <p className="text-pretty text-sm font-medium text-pickled-beet">
                 {isEs
                   ? "España y el resto de Europa · Clientas y comercios"
                   : "Spain and the rest of Europe · Shoppers and boutiques"}
               </p>
-              <p className="max-w-[54ch] text-sm leading-relaxed text-muted-plum">
+              <p className="max-w-[54ch] text-pretty text-sm leading-relaxed text-muted-plum">
                 {isEs
                   ? "Dirige la relación con clientas y comercios independientes en España y el resto de Europa, el diseño de las colecciones de AlmaRise D Brand y la coordinación entre España y la India en español, inglés y portugués."
                   : "Leads shopper and independent boutique relations across Spain and the rest of Europe, AlmaRise D Brand collection development, and coordination between Spain and India in Spanish, English, and Portuguese."}
               </p>
-              <p className="text-sm text-aubergine-gleam">
+              <p className="text-pretty text-sm text-aubergine-gleam">
                 {isEs ? "Teléfono: " : "Phone: "}
                 <a
                   href={LEGAL_ENTITY.phoneSpainHref}
@@ -182,12 +182,12 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
       <section className="bg-warm-ivory py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-16 px-5 sm:px-8">
           <div id="official-emails" className="grid gap-6">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "3. Directorio de correos oficiales"
                 : "3. Official email directory"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Todas las comunicaciones electrónicas oficiales de Karmarise Global LLP y AlmaRise D Brand proceden exclusivamente del dominio @karmarisedglobal.com:"
                 : "All official electronic communications from Karmarise Global LLP and AlmaRise D Brand originate exclusively from the @karmarisedglobal.com domain:"}
@@ -196,7 +196,7 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
             <div className="grid gap-10">
               {OFFICIAL_EMAIL_GROUPS.map((group) => (
                 <div key={group.id} className="grid gap-3">
-                  <h3 className="font-display text-xl font-medium leading-[1.3] tracking-[-0.01em] text-aubergine-gleam">
+                  <h3 className="text-balance font-display text-xl font-medium leading-[1.3] tracking-[-0.01em] text-aubergine-gleam">
                     {group.heading[language]}
                   </h3>
                   <dl className="grid gap-2 text-sm">
@@ -225,12 +225,12 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
           </div>
 
           <div id="official-socials" className="grid gap-5">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "4. Canales sociales oficiales"
                 : "4. Official social channels"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Karmarise Global LLP únicamente mantiene presencia oficial en los perfiles verificados de Instagram y LinkedIn indicados a continuación. Ninguna otra cuenta está autorizada para actuar en nombre de AlmaRise D Brand o KarmaRise D Global."
                 : "Karmarise Global LLP maintains official public profiles strictly on the verified Instagram and LinkedIn channels listed below. No other account is authorized to represent AlmaRise D Brand or KarmaRise D Global."}
@@ -240,7 +240,7 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
               {OFFICIAL_SOCIAL_DIRECTORY.map((profile) => (
                 <li
                   key={profile.id}
-                  className="grid gap-0.5 sm:grid-cols-12 sm:items-center sm:gap-4"
+                  className="grid gap-0.5 text-pretty sm:grid-cols-12 sm:items-center sm:gap-4"
                 >
                   <div className="sm:col-span-5">
                     <a
@@ -252,7 +252,7 @@ export function LegalNoticeView({ language }: { language: SiteLanguage }) {
                       {profile.label[language]}
                     </a>
                   </div>
-                  <p className="text-muted-plum sm:col-span-7">
+                  <p className="text-pretty text-muted-plum sm:col-span-7">
                     {profile.note[language]}
                   </p>
                 </li>

@@ -25,12 +25,12 @@ export function TermsView({ language }: { language: SiteLanguage }) {
       <section className="bg-warm-ivory pb-16 sm:pb-20">
         <div className="mx-auto grid max-w-4xl gap-14 px-5 sm:px-8">
           <div id="operator" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "1. Entidad titular y ámbito societario"
                 : "1. Legal operator and entity scope"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs ? (
                 <>
                   Este sitio web es titularidad y está operado por{" "}
@@ -74,9 +74,9 @@ export function TermsView({ language }: { language: SiteLanguage }) {
                   <strong className="text-aubergine-gleam">
                     AlmaRise D Brand
                   </strong>{" "}
-                  (spanning AlmaRise D Reborn, AlmaRise D Organic, and AlmaRise
-                  D Home Decor) is the fashion and lifestyle label owned by
-                  Karmarise Global LLP, operator of parent brand{" "}
+                  (spanning AlmaRise D Reborn, AlmaRise D Organic, and
+                  AlmaRise D Home Decor) is the fashion and lifestyle label
+                  owned by Karmarise Global LLP, operator of parent brand{" "}
                   <strong className="text-aubergine-gleam">
                     KarmaRise D Global
                   </strong>
@@ -94,12 +94,12 @@ export function TermsView({ language }: { language: SiteLanguage }) {
           </div>
 
           <div id="preview-scope" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "2. Carácter informativo y futuro comercio electrónico"
                 : "2. Preview scope and future commercial terms"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Las fotografías de colecciones, descripciones de líneas y formularios de aviso anticipado publicados en esta fase de prelanzamiento tienen carácter informativo y no constituyen una oferta de compraventa vinculante ni reserva de existencias. Las condiciones específicas de compra, envío, devoluciones, garantía legal en España y el resto de la Unión Europea y condiciones mayoristas B2B se publicarán antes de la apertura de ventas."
                 : "Collection photography, line descriptions, and launch early-list forms published during this preview phase are informational only and do not constitute a binding offer for sale or stock reservation. Full retail purchase, shipping, return, statutory EU consumer warranty, and B2B wholesale terms will be published prior to checkout opening."}
@@ -111,12 +111,12 @@ export function TermsView({ language }: { language: SiteLanguage }) {
       {/* 3. Brand ownership */}
       <section id="ownership" className="bg-soft-parchment py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-4 px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
             {isEs
               ? "3. Propiedad del sitio web, marcas y fotografías"
               : "3. Website, brand, and photography ownership"}
           </h2>
-          <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+          <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
             {isEs
               ? "Salvo que se indique lo contrario, Karmarise Global LLP es titular de todos los derechos sobre este sitio web, el nombre y logotipo de AlmaRise D Brand (incluidas AlmaRise D Reborn, AlmaRise D Organic y AlmaRise D Home Decor), el nombre y logotipo de KarmaRise D Global, así como todas las fotografías editoriales, diseños y textos publicados. Queda prohibida su reproducción o uso comercial sin autorización previa por escrito."
               : "Unless otherwise stated, Karmarise Global LLP owns all rights, title, and interest in this website, the AlmaRise D Brand name and logo (including AlmaRise D Reborn, AlmaRise D Organic, and AlmaRise D Home Decor), the KarmaRise D Global name and logo, and all published editorial photography, designs, and text. Commercial reproduction without prior written consent is prohibited."}
@@ -128,12 +128,12 @@ export function TermsView({ language }: { language: SiteLanguage }) {
       <section className="bg-warm-ivory py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-14 px-5 sm:px-8">
           <div id="governing-law" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "4. Legislación aplicable y jurisdicción"
                 : "4. Governing law and jurisdiction"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Estas Condiciones de uso se rigen por las leyes de la India, sin perjuicio de los derechos imperativos de protección de consumidores y de datos personales que correspondan a los visitantes en España y el resto de la Unión Europea en su país de residencia. Los tribunales competentes de Thane y Mumbai (Maharashtra, India) tendrán jurisdicción sobre controversias no contractuales derivadas del sitio web, salvo norma imperativa aplicable a consumidores en la Unión Europea."
                 : "These Website Terms and any non-contractual dispute arising from the use of this website are governed by the laws of India, without prejudice to mandatory consumer or data-protection rights applicable to visitors in Spain and the rest of the European Union. Competent courts in Thane and Mumbai, Maharashtra, India hold jurisdiction over website disputes, subject to mandatory EU consumer jurisdiction rules where applicable."}
@@ -141,7 +141,7 @@ export function TermsView({ language }: { language: SiteLanguage }) {
           </div>
 
           <div id="contact" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "5. Contacto para cuestiones legales y comerciales"
                 : "5. Contact for legal, trade, and billing questions"}

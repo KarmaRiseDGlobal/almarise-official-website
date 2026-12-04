@@ -26,12 +26,12 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
       {/* 1. Data controller */}
       <section id="controller" className="bg-warm-ivory pb-16 sm:pb-20">
         <div className="mx-auto grid max-w-4xl gap-6 px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+          <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
             {isEs
               ? "1. Entidad responsable del tratamiento"
               : "1. Responsible entity (Data Controller)"}
           </h2>
-          <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+          <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
             {isEs
               ? "De conformidad con el Reglamento General de Protección de Datos de la Unión Europea (RGPD), la Ley Orgánica 3/2018 de España (LOPDGDD) y la Ley de Protección de Datos Personales Digitales de la India de 2023 (DPDP Act), la entidad responsable del tratamiento es:"
               : "In accordance with the European Union General Data Protection Regulation (GDPR), Spain's Organic Law 3/2018 (LOPDGDD), and India's Digital Personal Data Protection Act, 2023 (DPDP Act), the responsible Data Controller is:"}
@@ -133,19 +133,19 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
       <section className="bg-soft-parchment py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-16 px-5 sm:px-8">
           <div id="data-collected" className="grid gap-5">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "2. Datos que recogemos, finalidades y bases jurídicas"
                 : "2. Information we collect, purposes, and lawful bases"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Recogemos únicamente la información que usted nos facilite voluntariamente, junto con los datos técnicos estrictamente necesarios para servir y proteger este sitio web:"
                 : "We collect only the information you voluntarily provide, alongside the technical data strictly necessary to serve and protect this website:"}
             </p>
 
-            <ul className="grid max-w-[65ch] gap-4 pl-5 text-base leading-relaxed text-muted-plum">
-              <li>
+            <ul className="grid max-w-[54ch] gap-4 pl-5 text-base leading-relaxed text-muted-plum">
+              <li className="text-pretty">
                 <strong className="text-aubergine-gleam">
                   {isEs
                     ? "Lista de aviso de lanzamiento (B2C y B2B):"
@@ -155,7 +155,7 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
                   ? "Su dirección de correo electrónico, el tipo de interés seleccionado (uso personal o tienda/comercio) y, en el caso de comercios, el nombre opcional de la tienda o empresa. Se utiliza únicamente para avisarle de la apertura de AlmaRise D Brand o responder a consultas mayoristas. Base jurídica: su consentimiento expreso (art. 6.1.a RGPD) o medidas precontractuales solicitadas por usted (art. 6.1.b RGPD)."
                   : "Your email address, chosen interest track (personal wardrobe or boutique/wholesale), and optional shop or brand name for B2B enquiries. Used solely to notify you when AlmaRise D Brand opens or answer wholesale enquiries. Lawful basis: your explicit consent (GDPR Art. 6(1)(a)) or pre-contractual measures at your request (GDPR Art. 6(1)(b))."}
               </li>
-              <li>
+              <li className="text-pretty">
                 <strong className="text-aubergine-gleam">
                   {isEs
                     ? "Consultas directas por correo electrónico, teléfono o WhatsApp:"
@@ -165,7 +165,7 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
                   ? "Los datos de contacto y el contenido de su mensaje cuando escribe a los buzones oficiales @karmarisedglobal.com o contacta con Alma o Shirish. Base jurídica: medidas precontractuales o interés legítimo comercial (art. 6.1.b y 6.1.f RGPD)."
                   : "Your contact details and message contents when you write to official @karmarisedglobal.com mailboxes or reach Alma or Shirish directly. Lawful basis: pre-contractual measures or legitimate business interest (GDPR Art. 6(1)(b) and 6(1)(f))."}
               </li>
-              <li>
+              <li className="text-pretty">
                 <strong className="text-aubergine-gleam">
                   {isEs
                     ? "Seguridad técnica del servidor:"
@@ -179,12 +179,12 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
           </div>
 
           <div id="processors" className="grid gap-5">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "3. Encargados del tratamiento y transferencias internacionales"
                 : "3. Data processors and international transfers"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "No vendemos, alquilamos ni cedemos sus datos personales o comerciales a terceros. Las comunicaciones relacionadas con AlmaRise D Brand son atendidas directamente por el equipo de Karmarise Global LLP entre España y la India."
                 : "We do not sell, rent, or trade your personal or commercial information to third parties. Communications for AlmaRise D Brand are handled directly by the Karmarise Global LLP team across Spain and India."}
@@ -244,14 +244,14 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
                     {item.processor[language]}
                   </dt>
                   <dd className="grid gap-1.5 text-muted-plum">
-                    <p>{item.role[language]}</p>
-                    <p>
+                    <p className="text-pretty">{item.role[language]}</p>
+                    <p className="text-pretty">
                       <strong className="text-aubergine-gleam">
                         {isEs ? "Datos: " : "Data: "}
                       </strong>
                       {item.dataProcessed[language]}
                     </p>
-                    <p>
+                    <p className="text-pretty">
                       <strong className="text-aubergine-gleam">
                         {isEs ? "Garantías: " : "Safeguards: "}
                       </strong>
@@ -262,7 +262,7 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
               ))}
             </dl>
 
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Karmarise Global LLP está constituida y opera en la India, país que no cuenta actualmente con una decisión de adecuación de la Comisión Europea. Cuando usted realiza una consulta comercial o solicita información de lanzamiento, las transferencias hacia nuestro equipo en la India se apoyan en su consentimiento o necesidad precontractual (art. 49.1.a y 49.1.b RGPD), y nuestros proveedores tecnológicos fuera del EEE se rigen por Cláusulas Contractuales Tipo (SCC) aprobadas por la Comisión Europea."
                 : "Karmarise Global LLP is incorporated and operates in India, which does not currently hold a European Commission adequacy decision. When you submit a launch request or commercial enquiry, transfers to our team in India rely on your consent or pre-contractual necessity under GDPR Articles 49(1)(a) and 49(1)(b), and non-EEA technology sub-processors are governed by European Commission Standard Contractual Clauses (SCCs)."}
@@ -275,13 +275,13 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
       <section className="bg-warm-ivory py-16 sm:py-20">
         <div className="mx-auto grid max-w-4xl gap-16 px-5 sm:px-8">
           <div id="retention" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs
                 ? "4. Plazos de conservación de los datos"
                 : "4. Data retention periods"}
             </h2>
-            <ul className="grid max-w-[65ch] gap-3 pl-5 text-base leading-relaxed text-muted-plum">
-              <li>
+            <ul className="grid max-w-[54ch] gap-3 pl-5 text-base leading-relaxed text-muted-plum">
+              <li className="text-pretty">
                 <strong className="text-aubergine-gleam">
                   {isEs
                     ? "Lista de aviso de lanzamiento:"
@@ -291,7 +291,7 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
                   ? "Conservamos su correo hasta la apertura de la tienda o hasta que usted retire su consentimiento o solicite su supresión."
                   : "Retained until launch notification is sent or until you withdraw consent or request deletion."}
               </li>
-              <li>
+              <li className="text-pretty">
                 <strong className="text-aubergine-gleam">
                   {isEs
                     ? "Consultas B2B de comercios y correspondencia:"
@@ -305,10 +305,10 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
           </div>
 
           <div id="rights" className="grid gap-4">
-            <h2 className="font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-aubergine-gleam sm:text-3xl">
               {isEs ? "5. Sus derechos" : "5. Your rights"}
             </h2>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs
                 ? "Usted puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad, así como retirar su consentimiento escribiendo a cualquiera de los siguientes buzones:"
                 : "You may request access to, rectification of, deletion of, restriction of, or portability of your personal data, object to processing, or withdraw consent at any time by writing to either mailbox below:"}
@@ -327,7 +327,7 @@ export function PrivacyPolicyView({ language }: { language: SiteLanguage }) {
                 <bdi dir="ltr">{LEGAL_ENTITY.primaryEmail}</bdi>
               </a>
             </div>
-            <p className="max-w-[65ch] text-base leading-relaxed text-muted-plum">
+            <p className="max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum">
               {isEs ? (
                 <>
                   Acusamos recibo de las solicitudes de privacidad en un plazo
