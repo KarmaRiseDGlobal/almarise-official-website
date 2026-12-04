@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { KarmariseView } from "@/components/karmarise-view";
+import { BreadcrumbJsonLd } from "@/components/structured-data";
 import {
   KARMARISE_PAGE_DATA,
   buildBrandSubpageMetadata,
@@ -14,5 +15,15 @@ export const metadata: Metadata = buildBrandSubpageMetadata({
 });
 
 export default function KarmarisePage() {
-  return <KarmariseView language="en" />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "KarmaRise D Global", path: "/karmarise" },
+        ]}
+      />
+      <KarmariseView language="en" />
+    </>
+  );
 }

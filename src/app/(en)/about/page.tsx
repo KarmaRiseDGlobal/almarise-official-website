@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AboutView } from "@/components/about-view";
+import { BreadcrumbJsonLd } from "@/components/structured-data";
 import { ABOUT_PAGE_DATA, buildBrandSubpageMetadata } from "@/data/brand-pages";
 
 export const metadata: Metadata = buildBrandSubpageMetadata({
@@ -11,5 +12,15 @@ export const metadata: Metadata = buildBrandSubpageMetadata({
 });
 
 export default function AboutPage() {
-  return <AboutView language="en" />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
+      <AboutView language="en" />
+    </>
+  );
 }

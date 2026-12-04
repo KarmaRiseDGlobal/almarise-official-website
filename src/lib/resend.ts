@@ -106,12 +106,12 @@ function buildInternalEmail(
 
   const html = `<!DOCTYPE html>
 <html lang="en">
-  <body style="margin:0;padding:28px 16px;background-color:#FAF7F2;color:#301728;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;">
+  <body style="margin:0;padding:28px 16px;background-color:#FAF7F2;color:#301728;font-family:Jost,system-ui,sans-serif;line-height:1.6;">
     <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:580px;margin:0 auto;background-color:#FAF7F2;">
       <tr>
         <td style="padding-bottom:16px;border-bottom:1px solid #DDD4C2;">
-          <p style="margin:0;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#543A4B;font-weight:600;">AlmaRise D Brand intake</p>
-          <h1 style="margin:6px 0 0;font-size:22px;line-height:1.25;color:#301728;font-weight:600;">${
+          <p style="margin:0;font-size:14px;color:#4D243D;font-weight:600;">AlmaRise D Brand</p>
+          <h1 style="margin:6px 0 0;font-family:Syne,system-ui,sans-serif;font-size:20px;line-height:1.3;color:#301728;font-weight:600;">${
             isBoutique ? "New boutique enquiry received" : "New early-list subscriber"
           }</h1>
         </td>
@@ -141,7 +141,7 @@ function buildInternalEmail(
               <td style="padding:10px 14px;color:#543A4B;">${escapedTimestamp}</td>
             </tr>
           </table>
-          <p style="margin:18px 0 0;font-size:13px;color:#543A4B;">Reply directly to this email to respond to ${escapedEmail}.</p>
+          <p style="margin:18px 0 0;font-size:14px;color:#543A4B;">Reply directly to this email to respond to ${escapedEmail}.</p>
         </td>
       </tr>
     </table>
@@ -329,16 +329,16 @@ function renderBrandEmailHtml(params: {
 
   return `<!DOCTYPE html>
 <html lang="${params.lang}">
-  <body style="margin:0;padding:36px 16px;background-color:#FAF7F2;color:#301728;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;">
+  <body style="margin:0;padding:36px 16px;background-color:#FAF7F2;color:#301728;font-family:Jost,system-ui,sans-serif;line-height:1.65;">
     <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto;background-color:#FAF7F2;">
       <tr>
         <td style="padding-bottom:20px;border-bottom:1px solid #DDD4C2;">
-          <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:0.01em;color:#4D243D;">AlmaRise D Brand</p>
+          <p style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.01em;color:#4D243D;">AlmaRise D Brand</p>
         </td>
       </tr>
       <tr>
         <td style="padding-top:28px;padding-bottom:8px;">
-          <h1 style="margin:0 0 20px;font-size:26px;line-height:1.22;font-weight:600;color:#301728;">${escapeHtml(
+          <h1 style="margin:0 0 20px;font-family:Syne,system-ui,sans-serif;font-size:32px;line-height:1.2;font-weight:600;color:#301728;">${escapeHtml(
             params.heading,
           )}</h1>
           ${bodyParagraphs}
@@ -361,7 +361,7 @@ function renderBrandEmailHtml(params: {
       </tr>
       <tr>
         <td style="padding-top:24px;border-top:1px solid #DDD4C2;">
-          <p style="margin:0;font-size:13px;line-height:1.55;color:#543A4B;">${escapeHtml(
+          <p style="margin:0;font-size:14px;line-height:1.55;color:#543A4B;">${escapeHtml(
             params.legalFooter,
           )}</p>
         </td>

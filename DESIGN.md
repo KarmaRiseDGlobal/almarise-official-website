@@ -98,7 +98,7 @@ This document records the confirmed color spectrum (evolved from Pantone 20-0124
 
 ## Typography
 
-**AlmaRise D Brand** pairs `Syne` (sculptural, wide contemporary display sans) with `Jost` (clean geometric sans) via `next/font/google` (`subsets: ["latin", "latin-ext"]` for full `en-GB` and `es-ES` diacritic support). This pairing is intentionally separate from KarmaRise D Global's `Marcellus` and `Plus Jakarta Sans`.
+**AlmaRise D Brand** pairs `Syne` (sculptural, wide contemporary display sans) with `Jost` (clean geometric sans) via `next/font/local` (`@fontsource` WOFF2 subsets `latin` and `latin-ext` for deterministic offline builds and full `en-GB` and `es-ES` diacritic support). This pairing is intentionally separate from KarmaRise D Global's `Marcellus` and `Plus Jakarta Sans`.
 
 | Role | Family | Weights | Size / Line height | Usage |
 | :--- | :--- | :--- | :--- | :--- |

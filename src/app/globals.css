@@ -75,12 +75,6 @@ body {
   outline-color: var(--warm-ivory);
 }
 
-/* Renders the transparent AlmaRise D Brand logo in luminous warm-ivory over dark surfaces */
-.almarise-logo-ivory {
-  filter: brightness(0) saturate(100%) invert(97%) sepia(8%) saturate(386%)
-    hue-rotate(334deg) brightness(101%) contrast(96%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

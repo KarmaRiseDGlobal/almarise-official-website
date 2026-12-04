@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
 import type { SiteLanguage } from "@/data/coming-soon";
-import { localizePath } from "@/data/legal";
 import { OFFICIAL_SOCIALS } from "@/data/socials";
+import { buildPageMetadata } from "@/lib/seo";
 
 export type BrandStoryRouteSlug = "/about" | "/karmarise";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
-  "https://almarisedbrand.com";
 
 export function buildBrandSubpageMetadata({
   route,
@@ -21,36 +17,12 @@ export function buildBrandSubpageMetadata({
   title: string;
   description: string;
 }): Metadata {
-  const enUrl = `${SITE_URL}${localizePath(route, "en")}`;
-  const esUrl = `${SITE_URL}${localizePath(route, "es")}`;
-  const canonicalUrl = language === "es" ? esUrl : enUrl;
-
-  return {
+  return buildPageMetadata({
+    route,
+    language,
     title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        "en-GB": enUrl,
-        "es-ES": esUrl,
-        "x-default": enUrl,
-      },
-    },
-    openGraph: {
-      type: "website",
-      siteName: "AlmaRise D Brand",
-      locale: language === "es" ? "es_ES" : "en_GB",
-      alternateLocale: language === "es" ? ["en_GB"] : ["es_ES"],
-      url: canonicalUrl,
-      title,
-      description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  });
 }
 
 export interface EditorialPhoto {

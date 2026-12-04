@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { COMING_SOON_COPY, type SiteLanguage } from "@/data/coming-soon";
 import { LEGAL_ENTITY, LEGAL_NAV_LINKS, localizePath } from "@/data/legal";
 import { OFFICIAL_SOCIALS } from "@/data/socials";
@@ -35,13 +35,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
               aria-label={COMING_SOON_COPY.nav.homeAriaLabel[language]}
               className="inline-flex min-h-[44px] min-w-[44px] w-fit items-center"
             >
-              <Image
-                src="/brand/almarise-d-brand-logo.png"
-                alt="AlmaRise D Brand"
-                width={723}
-                height={607}
-                className="almarise-logo-ivory h-14 w-auto"
-              />
+              <BrandLogo tone="ivory" className="h-14 w-auto" />
             </Link>
             <p className="max-w-[38ch] text-pretty text-base leading-relaxed text-warm-ivory/82">
               {isEs

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { COMING_SOON_COPY, type SiteLanguage } from "@/data/coming-soon";
 import { localizePath } from "@/data/legal";
 
@@ -169,15 +169,10 @@ export function SiteNavbar({
             isScrolled ? "md:scale-100" : "md:scale-[1.06]"
           }`}
         >
-          <Image
-            src="/brand/almarise-d-brand-logo.png"
-            alt="AlmaRise D Brand"
-            width={723}
-            height={607}
-            preload
-            className={`h-10 w-auto transition-[filter] duration-500 ease-[cubic-bezier(0.65,0.05,0,1)] sm:h-12 ${
-              isOverDark ? "almarise-logo-ivory" : ""
-            }`}
+          <BrandLogo
+            tone={isOverDark ? "ivory" : "aubergine"}
+            priority
+            className="h-10 w-auto sm:h-12"
           />
         </Link>
 
