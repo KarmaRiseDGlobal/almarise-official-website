@@ -34,7 +34,7 @@ export function LegalPageShell({
     <div className="flex min-h-screen flex-col bg-warm-ivory text-aubergine-gleam">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-pickled-beet focus:px-4 focus:py-2 focus:text-sm focus:text-warm-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-pickled-beet focus:px-4 focus:py-2 focus:text-sm focus:text-warm-ivory"
       >
         {isEs ? "Ir al contenido" : "Skip to content"}
       </a>
@@ -57,7 +57,7 @@ export function LegalPageShell({
                 <li>
                   <Link
                     href={localizePath("/", language)}
-                    className="inline-flex min-h-[44px] items-center text-dusted-fig transition-colors hover:text-aubergine-gleam"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-dusted-fig transition-colors hover:text-aubergine-gleam"
                   >
                     {isEs ? "Inicio" : "Home"}
                   </Link>
@@ -74,15 +74,15 @@ export function LegalPageShell({
               </ol>
             </nav>
 
-            <h1 className="mt-3 max-w-[24ch] font-display text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-aubergine-gleam sm:text-5xl">
+            <h1 className="mt-3 max-w-[24ch] text-balance font-display text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-aubergine-gleam sm:text-5xl">
               {title}
             </h1>
 
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-muted-plum sm:text-lg">
+            <p className="mt-5 max-w-[54ch] text-pretty text-base leading-relaxed text-muted-plum sm:text-lg">
               {lead}
             </p>
 
-            <p className="mt-4 text-xs tabular-nums text-dusted-fig">
+            <p className="mt-4 text-pretty text-xs tabular-nums text-dusted-fig">
               {isEs
                 ? `Fecha de entrada en vigor: ${LEGAL_DATES.effective.es} · Última actualización: ${LEGAL_DATES.updated.es}`
                 : `Effective date: ${LEGAL_DATES.effective.en} · Last updated: ${LEGAL_DATES.updated.en}`}
@@ -101,8 +101,8 @@ export function LegalPageShell({
                     aria-current={isCurrent ? "page" : undefined}
                     className={
                       isCurrent
-                        ? "inline-flex min-h-[44px] items-center rounded-full bg-pickled-beet px-4 py-2 text-xs font-semibold text-warm-ivory"
-                        : "inline-flex min-h-[44px] items-center rounded-full border border-warm-oat-line bg-soft-parchment px-4 py-2 text-xs font-medium text-aubergine-gleam transition-colors hover:border-aubergine-gleam"
+                        ? "inline-flex min-h-[44px] min-w-[44px] items-center rounded-full bg-pickled-beet px-4 py-2 text-xs font-semibold text-warm-ivory"
+                        : "inline-flex min-h-[44px] min-w-[44px] items-center rounded-full border border-warm-oat-line bg-soft-parchment px-4 py-2 text-xs font-medium text-aubergine-gleam transition-colors hover:border-aubergine-gleam"
                     }
                   >
                     {item.label[language]}

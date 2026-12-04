@@ -13,10 +13,12 @@ interface SiteFooterProps {
 export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
   const isEs = language === "es";
   const homeHref = localizePath("/", language);
+  const aboutHref = localizePath("/about", language);
+  const karmariseHref = localizePath("/karmarise", language);
   const altLanguage: SiteLanguage = isEs ? "en" : "es";
   const switchHref = localizePath(currentPath, altLanguage);
   const sectionHref = (hash: string) =>
-    currentPath === "/" ? hash : `${homeHref}${hash}`;
+    currentPath === "/" ? hash : `${homeHref === "/" ? "" : homeHref}${hash}`;
 
   return (
     <footer
@@ -31,7 +33,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
             <Link
               href={homeHref}
               aria-label={COMING_SOON_COPY.nav.homeAriaLabel[language]}
-              className="inline-flex w-fit items-center"
+              className="inline-flex min-h-[44px] min-w-[44px] w-fit items-center"
             >
               <Image
                 src="/brand/almarise-d-brand-logo.png"
@@ -41,7 +43,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
                 className="almarise-logo-ivory h-14 w-auto"
               />
             </Link>
-            <p className="max-w-[38ch] text-base leading-relaxed text-warm-ivory/82">
+            <p className="max-w-[38ch] text-pretty text-base leading-relaxed text-warm-ivory/82">
               {isEs
                 ? "Prendas sostenibles y decoración textil natural de KarmaRise D Global, confeccionadas en la India para España y el resto de Europa."
                 : "Sustainable garments and natural textile home decor by KarmaRise D Global, crafted in India for Spain and the rest of Europe."}
@@ -51,7 +53,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
                 href={OFFICIAL_SOCIALS.almariseInstagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-warm-ivory/30 px-4 text-sm font-medium text-warm-ivory transition-colors hover:border-warm-ivory hover:bg-warm-ivory/10"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center rounded-full border border-warm-ivory/30 px-4 text-sm font-medium text-warm-ivory transition-colors hover:border-warm-ivory hover:bg-warm-ivory/10"
               >
                 @almarisedbrand
               </a>
@@ -59,7 +61,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
                 href={OFFICIAL_SOCIALS.karmariseLinkedIn}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-warm-ivory/30 px-4 text-sm font-medium text-warm-ivory/90 transition-colors hover:border-warm-ivory hover:bg-warm-ivory/10"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center rounded-full border border-warm-ivory/30 px-4 text-sm font-medium text-warm-ivory/90 transition-colors hover:border-warm-ivory hover:bg-warm-ivory/10"
               >
                 LinkedIn
               </a>
@@ -71,14 +73,30 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
             aria-label={isEs ? "Navegación del pie" : "Footer navigation"}
             className="flex flex-col gap-2 lg:col-span-3"
           >
-            <h2 className="font-display text-lg font-medium tracking-[-0.01em] text-warm-ivory">
+            <h2 className="text-balance font-display text-lg font-medium tracking-[-0.01em] text-warm-ivory">
               {isEs ? "Explorar" : "Explore"}
             </h2>
             <ul className="mt-2 flex list-none flex-col gap-1 p-0 text-sm text-warm-ivory/82">
               <li>
                 <Link
+                  href={aboutHref}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                >
+                  {isEs ? "Sobre AlmaRise D Brand" : "About AlmaRise D Brand"}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={karmariseHref}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                >
+                  KarmaRise D Global
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={sectionHref("#lines")}
-                  className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
                 >
                   {COMING_SOON_COPY.nav.linesLabel[language]}
                 </Link>
@@ -86,7 +104,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
               <li>
                 <Link
                   href={sectionHref("#early-list")}
-                  className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
                 >
                   {COMING_SOON_COPY.nav.earlyListLabel[language]}
                 </Link>
@@ -96,16 +114,18 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
                   href={LEGAL_ENTITY.parentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
                 >
-                  {LEGAL_ENTITY.parentBrand}
+                  {isEs
+                    ? "Producción B2B en KarmaRise"
+                    : "KarmaRise B2B manufacturing"}
                 </a>
               </li>
               <li>
                 <Link
                   href={switchHref}
                   hrefLang={isEs ? "en-GB" : "es-ES"}
-                  className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
                 >
                   {COMING_SOON_COPY.nav.switchLanguageLabel[language]}
                 </Link>
@@ -115,15 +135,17 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
 
           {/* Contact & statutory address column */}
           <div className="flex flex-col gap-2 lg:col-span-4">
-            <h2 className="font-display text-lg font-medium tracking-[-0.01em] text-warm-ivory">
-              {isEs ? "Contacto y domicilio social" : "Contact and registered office"}
+            <h2 className="text-balance font-display text-lg font-medium tracking-[-0.01em] text-warm-ivory">
+              {isEs
+                ? "Contacto y domicilio social"
+                : "Contact and registered office"}
             </h2>
             <address className="mt-2 flex flex-col gap-1 text-sm leading-relaxed text-warm-ivory/82 not-italic">
               <a
                 href={LEGAL_ENTITY.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
               >
                 <span>
                   {LEGAL_ENTITY.registeredOfficeLines[0]}
@@ -133,26 +155,26 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
               </a>
               <a
                 href={`mailto:${LEGAL_ENTITY.primaryEmail}`}
-                className="inline-flex min-h-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
               >
                 <bdi dir="ltr">{LEGAL_ENTITY.primaryEmail}</bdi>
               </a>
               <a
                 href={`mailto:${LEGAL_ENTITY.supportEmail}`}
-                className="inline-flex min-h-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
               >
                 <bdi dir="ltr">{LEGAL_ENTITY.supportEmail}</bdi>
               </a>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                 <a
                   href={LEGAL_ENTITY.phoneSpainHref}
-                  className="inline-flex min-h-[44px] items-center tabular-nums underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center tabular-nums underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
                 >
                   <bdi dir="ltr">{LEGAL_ENTITY.phoneSpain}</bdi>
                 </a>
                 <a
                   href={LEGAL_ENTITY.phoneIndiaHref}
-                  className="inline-flex min-h-[44px] items-center tabular-nums underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center tabular-nums underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
                 >
                   <bdi dir="ltr">{LEGAL_ENTITY.phoneIndia}</bdi>
                 </a>
@@ -160,7 +182,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
                   href={LEGAL_ENTITY.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center underline decoration-warm-ivory/40 underline-offset-4 transition-colors hover:text-warm-ivory hover:decoration-warm-ivory"
                 >
                   WhatsApp
                 </a>
@@ -195,7 +217,7 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
               <Link
                 key={item.href}
                 href={localizePath(item.href, language)}
-                className="inline-flex min-h-[44px] items-center text-warm-ivory/80 underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center text-warm-ivory/80 underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
               >
                 {item.shortLabel[language]}
               </Link>
