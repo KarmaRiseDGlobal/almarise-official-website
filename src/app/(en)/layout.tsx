@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
+
+import { SiteStructuredData } from "@/components/structured-data";
+import { jost, syne } from "@/lib/fonts";
+import { buildPageMetadata } from "@/lib/seo";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "AlmaRise D Brand | Coming soon",
+export const metadata: Metadata = buildPageMetadata({
+  title: "AlmaRise D Brand | Sustainable saree fashion & home decor",
   description:
-    "AlmaRise D Brand is the sustainable fashion and home decor label by KarmaRise D Global for B2C wardrobes and B2B retail boutiques across Spain and the rest of Europe.",
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-GB": "/",
-      "es-ES": "/es",
-    },
-  },
-};
+    "AlmaRise D Brand crafts one-of-a-kind saree garments, plant-based textiles, and natural home decor by KarmaRise D Global for Spain and the rest of Europe.",
+  route: "/",
+  language: "en",
+});
 
 export default function EnglishLayout({
   children,
@@ -23,9 +22,12 @@ export default function EnglishLayout({
     <html
       lang="en-GB"
       suppressHydrationWarning
-      className="h-full antialiased"
+      className={`${syne.variable} ${jost.variable} h-full antialiased`}
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <SiteStructuredData language="en" />
+        {children}
+      </body>
     </html>
   );
 }

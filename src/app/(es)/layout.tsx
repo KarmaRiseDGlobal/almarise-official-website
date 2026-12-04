@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
+
+import { SiteStructuredData } from "@/components/structured-data";
+import { jost, syne } from "@/lib/fonts";
+import { buildPageMetadata } from "@/lib/seo";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "AlmaRise D Brand | Próximamente",
+export const metadata: Metadata = buildPageMetadata({
+  title: "AlmaRise D Brand | Moda sostenible de sari y hogar textil",
   description:
-    "AlmaRise D Brand es la marca propia de moda sostenible y hogar de KarmaRise D Global para clientas y comercios en España y el resto de Europa.",
-  alternates: {
-    canonical: "/es",
-    languages: {
-      "en-GB": "/",
-      "es-ES": "/es",
-    },
-  },
-};
+    "AlmaRise D Brand confecciona prendas únicas de sari, tejidos vegetales y decoración textil del hogar de KarmaRise D Global para España y el resto de Europa.",
+  route: "/es",
+  language: "es",
+});
 
 export default function SpanishLayout({
   children,
@@ -23,9 +22,12 @@ export default function SpanishLayout({
     <html
       lang="es-ES"
       suppressHydrationWarning
-      className="h-full antialiased"
+      className={`${syne.variable} ${jost.variable} h-full antialiased`}
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <SiteStructuredData language="es" />
+        {children}
+      </body>
     </html>
   );
 }
