@@ -97,10 +97,6 @@ export const COMING_SOON_COPY = {
       en: "One-of-a-kind saree garments, plant-fibre pieces, and natural home textiles for Spain and the rest of Europe.",
       es: "Prendas irrepetibles de sari, tejidos de fibras vegetales y decoración textil natural para España y el resto de Europa.",
     },
-    settledCta: {
-      en: "Join the early list",
-      es: "Apuntarme al aviso",
-    },
     cutoutImage: "/images/maria/hero-cutout.webp",
     cutoutImageAlt: {
       en: "Woman with her hand near her temple wearing a coral saree garment with woven gold and mirror-work trim",
@@ -108,11 +104,6 @@ export const COMING_SOON_COPY = {
     },
     desktopImage: "/images/maria/hero-banner.webp",
     desktopImageAlt: {
-      en: "Woman photographed in warm sunlight with her hand near her temple, wearing a coral saree garment with woven gold and mirror-work trim",
-      es: "Mujer fotografiada con luz cálida y la mano cerca de la sien, llevando una prenda coral de sari con cenefa dorada y espejos",
-    },
-    mobileImage: "/images/maria/hero-banner.webp",
-    mobileImageAlt: {
       en: "Woman photographed in warm sunlight with her hand near her temple, wearing a coral saree garment with woven gold and mirror-work trim",
       es: "Mujer fotografiada con luz cálida y la mano cerca de la sien, llevando una prenda coral de sari con cenefa dorada y espejos",
     },
@@ -146,17 +137,17 @@ export const COMING_SOON_COPY = {
         id: "almarise-d-organic",
         name: "AlmaRise D Organic",
         summary: {
-          en: "Organic dyes and plant or fruit-waste fabrics like sugarcane, orange, banana, and pineapple.",
-          es: "Tintes orgánicos y tejidos de fibras vegetales y restos de fruta como caña, naranja, plátano y piña.",
+          en: "Organic dyes and plant or fruit-waste fabrics like sugarcane, orange, banana, and pineapple, among others.",
+          es: "Tintes orgánicos y tejidos de fibras vegetales y restos de fruta como caña, naranja, plátano y piña, entre otros.",
         },
         image: {
-          src: "/images/lines/almarise-d-organic.jpg",
-          width: 576,
-          height: 1024,
+          src: "/images/maria/organic-light.webp",
+          width: 804,
+          height: 1200,
         },
         alt: {
-          en: "Horizontal bands of five natural textures stacked together: green bamboo stalks, dark grained wood, rough stone, variegated green leaves, and rich brown soil",
-          es: "Franjas horizontales de cinco texturas naturales superpuestas: tallos de bambú verde, madera veteada oscura, piedra rugosa, hojas verdes y tierra marrón",
+          en: "Woman beneath an arched glass-and-iron roof wearing a loose ivory garment with woven patterned cuff trim",
+          es: "Mujer bajo una cubierta arqueada de hierro y cristal llevando una prenda holgada color marfil con cenefa tejida en la manga",
         },
         surface: "soft-parchment",
         mediaSide: "start",
@@ -183,14 +174,6 @@ export const COMING_SOON_COPY = {
     ] satisfies readonly BrandLine[],
   },
   studio: {
-    heading: {
-      en: "Our studio in India",
-      es: "Nuestro estudio en la India",
-    },
-    line: {
-      en: "Where kept sarees are sorted, adapted on the form, and stitched in natural daylight.",
-      es: "Donde seleccionamos cada sari guardado, lo adaptamos en maniquí y lo cosemos con luz natural.",
-    },
     image: "/images/almarise/almarise-studio-india.webp",
     imageAlt: {
       en: "Sunlit studio in India with two industrial sewing machines, a blue patterned garment on a wooden dressmaker form between two windows, and shelves of folded fabrics along both walls",
@@ -221,11 +204,6 @@ export const COMING_SOON_COPY = {
     sliderAriaLabel: {
       en: "Rotating 3D spiral gallery of summer saree garments",
       es: "Galería en espiral 3D giratoria con prendas de sari para el verano",
-    },
-    image: "/images/maria/summer-steps-wide.webp",
-    imageAlt: {
-      en: "Woman standing on sunlit brick steps wearing a flowing crimson and yellow saree garment",
-      es: "Mujer de pie sobre unas escaleras de ladrillo soleadas llevando una prenda vaporosa de sari en rojo y amarillo",
     },
     slides: [
       {
@@ -330,16 +308,6 @@ export const COMING_SOON_COPY = {
     confirmed: {
       en: "You are on the early list. Follow @almarisedbrand on Instagram for studio updates while we prepare the launch.",
       es: "Ya estás en la lista de aviso. Puedes seguir a @almarisedbrand en Instagram mientras preparamos el lanzamiento.",
-    },
-  },
-  footer: {
-    parentLinkLabel: {
-      en: "KarmaRise D Global",
-      es: "KarmaRise D Global",
-    },
-    legalNote: {
-      en: "AlmaRise D Brand is operated by Karmarise Global LLP.",
-      es: "AlmaRise D Brand es una marca operada por Karmarise Global LLP.",
     },
   },
 } as const;

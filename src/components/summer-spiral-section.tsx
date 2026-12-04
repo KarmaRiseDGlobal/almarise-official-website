@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { COMING_SOON_COPY, type SiteLanguage } from "@/data/coming-soon";
@@ -70,6 +70,14 @@ const FRAGMENT_SHADER_SOURCE = `
     gl_FragColor = vec4(finalColor, alpha);
   }
 `;
+
+interface SpiralDrawSlot {
+  slideIdx: number;
+  theta: number;
+  y: number;
+  z: number;
+  slotRadius: number;
+}
 
 function createPerspectiveMatrix(
   fovRadians: number,
@@ -220,12 +228,16 @@ export function SummerSpiralSection({
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE);
     const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE);
     if (!vs || !fs) {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
       enableStaticFallback();
       return;
     }
 
     const program = gl.createProgram();
     if (!program) {
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
       enableStaticFallback();
       return;
     }
@@ -277,12 +289,30 @@ export function SummerSpiralSection({
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.disable(gl.CULL_FACE);
 
+    let contextLost = false;
+    let rafId = 0;
+
+    const stopLoop = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+      stopLoop();
+      enableStaticFallback();
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost);
+
     const textures: WebGLTexture[] = [];
     const loadedFlags: number[] = new Array(SLIDE_COUNT).fill(0);
     const imageCleanups: (() => void)[] = [];
     const pixelFallback = new Uint8Array([77, 36, 61, 255]);
 
-    summer.slides.forEach((slide, idx) => {
+    summer.slides.forEach((_slide, idx) => {
       const tex = gl.createTexture();
       if (!tex) return;
       textures[idx] = tex;
@@ -303,37 +333,61 @@ export function SummerSpiralSection({
         gl.UNSIGNED_BYTE,
         pixelFallback
       );
-
-      const img = new window.Image();
-      img.decoding = "async";
-      img.crossOrigin = "anonymous";
-      let cancelled = false;
-
-      img.onload = () => {
-        if (cancelled) return;
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.RGBA,
-          gl.RGBA,
-          gl.UNSIGNED_BYTE,
-          img
-        );
-        loadedFlags[idx] = 1;
-      };
-      img.src = slide.src;
-
-      imageCleanups.push(() => {
-        cancelled = true;
-      });
     });
+
+    // Defer downloading the 9 spiral textures until track approaches within 1000px of the viewport
+    let texturesRequested = false;
+    const startLoadingTextures = () => {
+      if (texturesRequested || contextLost) return;
+      texturesRequested = true;
+
+      summer.slides.forEach((slide, idx) => {
+        const tex = textures[idx];
+        if (!tex) return;
+
+        const img = new window.Image();
+        img.decoding = "async";
+        img.crossOrigin = "anonymous";
+        let cancelled = false;
+
+        img.onload = () => {
+          if (cancelled || contextLost || gl.isContextLost()) return;
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(
+            gl.TEXTURE_2D,
+            0,
+            gl.RGBA,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            img
+          );
+          loadedFlags[idx] = 1;
+        };
+        img.src = slide.src;
+
+        imageCleanups.push(() => {
+          cancelled = true;
+        });
+      });
+    };
+
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          preloadObserver.disconnect();
+          startLoadingTextures();
+        }
+      },
+      { rootMargin: "1000px 0px" }
+    );
+    preloadObserver.observe(track);
 
     let width = 1;
     let height = 1;
     let projMatrix = createPerspectiveMatrix(FOV_RADIANS, 1.6, 0.1, 45);
 
     const resize = () => {
+      if (contextLost || gl.isContextLost()) return;
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, Math.round(rect.width * dpr));
@@ -350,14 +404,6 @@ export function SummerSpiralSection({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        spiralStateRef.current.isVisible = Boolean(entries[0]?.isIntersecting);
-      },
-      { rootMargin: "160px 0px" }
-    );
-    intersectionObserver.observe(track);
-
     // Map track scroll progress smoothly into full-turn spiral rotation
     let targetScrollOffset = 0;
     const syncScroll = () => {
@@ -373,23 +419,39 @@ export function SummerSpiralSection({
 
     const handleMotionChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
+        stopLoop();
         enableStaticFallback();
       }
     };
     reducedMotionQuery.addEventListener("change", handleMotionChange);
 
-    let rafId = 0;
     let lastTime = performance.now();
     const angleStep = (Math.PI * 2) / SLIDE_COUNT;
+    const halfSpan = TOTAL_SLOTS / 2;
+
+    // Pre-allocate drawQueue once outside renderFrame to eliminate per-frame GC allocations
+    const drawQueue: SpiralDrawSlot[] = Array.from(
+      { length: TOTAL_SLOTS },
+      () => ({
+        slideIdx: 0,
+        theta: 0,
+        y: 0,
+        z: 0,
+        slotRadius: 0,
+      })
+    );
 
     const renderFrame = (now: number) => {
+      const state = spiralStateRef.current;
+      if (!state.isVisible || contextLost || gl.isContextLost()) {
+        rafId = 0;
+        return;
+      }
+
       rafId = window.requestAnimationFrame(renderFrame);
 
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-
-      const state = spiralStateRef.current;
-      if (!state.isVisible) return;
 
       const idleSpeed = state.isDragging ? 0 : 0.22;
       state.baseOffset += (idleSpeed + state.velocity) * dt;
@@ -434,15 +496,6 @@ export function SummerSpiralSection({
       gl.uniform1f(uArcSpan, arcSpan);
       gl.uniform1f(uCardHeight, cardHeight);
 
-      const halfSpan = TOTAL_SLOTS / 2;
-      const drawQueue: {
-        slideIdx: number;
-        theta: number;
-        y: number;
-        z: number;
-        slotRadius: number;
-      }[] = [];
-
       for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
         let u = (slot - totalOffset) % TOTAL_SLOTS;
         if (u < -halfSpan) u += TOTAL_SLOTS;
@@ -453,20 +506,19 @@ export function SummerSpiralSection({
         const y = -u * verticalPitch;
         const z = slotRadius * Math.cos(theta);
 
-        drawQueue.push({
-          slideIdx: slot % SLIDE_COUNT,
-          theta,
-          y,
-          z,
-          slotRadius,
-        });
+        const item = drawQueue[slot];
+        item.slideIdx = slot % SLIDE_COUNT;
+        item.theta = theta;
+        item.y = y;
+        item.z = z;
+        item.slotRadius = slotRadius;
       }
 
       drawQueue.sort((a, b) => a.z - b.z);
 
       gl.activeTexture(gl.TEXTURE0);
 
-      for (let i = 0; i < drawQueue.length; i++) {
+      for (let i = 0; i < TOTAL_SLOTS; i++) {
         const item = drawQueue[i];
         const tex = textures[item.slideIdx];
         if (!tex) continue;
@@ -480,22 +532,44 @@ export function SummerSpiralSection({
       }
     };
 
-    spiralStateRef.current.isVisible = true;
-    rafId = window.requestAnimationFrame(renderFrame);
+    const startLoop = () => {
+      if (rafId === 0 && !contextLost) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting);
+        spiralStateRef.current.isVisible = nextVisible;
+        if (nextVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "160px 0px" }
+    );
+    intersectionObserver.observe(track);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
       resizeObserver.disconnect();
+      preloadObserver.disconnect();
       intersectionObserver.disconnect();
       window.removeEventListener("scroll", syncScroll);
       reducedMotionQuery.removeEventListener("change", handleMotionChange);
       imageCleanups.forEach((cancel) => cancel());
-      textures.forEach((tex) => gl.deleteTexture(tex));
-      if (vbo) gl.deleteBuffer(vbo);
-      if (ibo) gl.deleteBuffer(ibo);
-      gl.deleteProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
+      if (!contextLost && !gl.isContextLost()) {
+        textures.forEach((tex) => gl.deleteTexture(tex));
+        if (vbo) gl.deleteBuffer(vbo);
+        if (ibo) gl.deleteBuffer(ibo);
+        gl.deleteProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      }
     };
   }, [summer.slides]);
 
@@ -548,8 +622,8 @@ export function SummerSpiralSection({
 
   const headlineFontSize =
     language === "es"
-      ? "clamp(1.65rem, 4.0vw, 3.85rem)"
-      : "clamp(1.85rem, 4.5vw, 4.25rem)";
+      ? "clamp(1.5rem, 4.0vw, 3.85rem)"
+      : "clamp(1.7rem, 4.5vw, 4.25rem)";
 
   return (
     <section
@@ -560,7 +634,7 @@ export function SummerSpiralSection({
       aria-labelledby="summer-heading"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="relative bg-aubergine-gleam text-warm-ivory outline-none md:h-[210svh] motion-reduce:md:h-auto [@media(max-height:500px)]:md:h-auto"
+      className="relative bg-aubergine-gleam text-warm-ivory focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-warm-ivory md:h-[210svh] motion-reduce:md:h-auto [@media(max-height:500px)]:md:h-auto"
     >
       {/* Full-viewport 100svh stage: sticky on desktop so the section occupies a complete screen cleanly */}
       <div
@@ -578,25 +652,10 @@ export function SummerSpiralSection({
         {/* Layer 0: Tactile deep aubergine backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(77,36,61,0.38)_0%,rgba(48,23,40,0.96)_68%,rgba(34,15,28,1)_100%)]"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_50%,color-mix(in_srgb,var(--pickled-beet)_38%,transparent)_0%,color-mix(in_srgb,var(--aubergine-gleam)_96%,transparent)_68%,var(--aubergine-gleam)_100%)]"
         />
 
-        {/* Layer 1 (BEHIND the 3D spiral): Clean, readable flat headline framed inside the central spiral window */}
-        <div className="pointer-events-none absolute inset-x-0 top-[34%] z-10 flex -translate-y-1/2 justify-center px-5 sm:top-[36%]">
-          <h2
-            id="summer-heading"
-            style={{ fontSize: headlineFontSize }}
-            className="text-center font-display font-semibold leading-[1.14] tracking-[-0.02em] text-warm-ivory"
-          >
-            {displayLines.map((line, i) => (
-              <span key={i} className="block whitespace-nowrap">
-                {line}
-              </span>
-            ))}
-          </h2>
-        </div>
-
-        {/* Layer 2 (FOREGROUND): Full-viewport curved 3D WebGL spiral covering the whole screen area */}
+        {/* Layer 1: Full-viewport curved 3D WebGL spiral (z-20) or calm reduced-motion photo grid (z-10) */}
         {!useStaticFallback ? (
           <div
             aria-hidden="true"
@@ -611,7 +670,7 @@ export function SummerSpiralSection({
         ) : (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 grid grid-cols-2 gap-3 p-4 opacity-45 sm:grid-cols-3 sm:gap-5 sm:p-8"
+            className="pointer-events-none absolute inset-0 z-10 grid grid-cols-2 gap-3 p-4 opacity-32 sm:grid-cols-3 sm:gap-5 sm:p-8"
           >
             {summer.slides.slice(0, 6).map((slide) => (
               <div
@@ -630,6 +689,24 @@ export function SummerSpiralSection({
           </div>
         )}
 
+        {/* Layer 2 (z-30, floating cleanly over the spiral & fallback grid): Feathered aubergine aura + display headline */}
+        <div className="pointer-events-none absolute inset-x-0 top-[34%] z-30 flex -translate-y-1/2 justify-center sm:top-[36%]">
+          <div className="max-w-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--aubergine-gleam)_82%,transparent)_0%,color-mix(in_srgb,var(--aubergine-gleam)_42%,transparent)_52%,transparent_78%)] px-8 py-6">
+            <h2
+              id="summer-heading"
+              style={{ fontSize: headlineFontSize }}
+              className="text-center font-display font-semibold leading-[1.15] tracking-[-0.02em] text-warm-ivory"
+            >
+              {displayLines.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 ? " " : null}
+                  <span className="block whitespace-nowrap">{line}</span>
+                </Fragment>
+              ))}
+            </h2>
+          </div>
+        </div>
+
         {/* Screen-reader descriptions for the 9 Maria shoot photographs */}
         <ul className="sr-only" aria-label={summer.sliderAriaLabel[language]}>
           {summer.slides.map((slide) => (
@@ -637,14 +714,14 @@ export function SummerSpiralSection({
           ))}
         </ul>
 
-        {/* Layer 3: Subtle bottom floor scrim + compact CTA bar so actions stay legible over full-bleed cards */}
+        {/* Layer 3 (z-25): Strengthened bottom floor scrim behind z-30 bottom lead + CTA pills */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-aubergine-gleam/90 via-aubergine-gleam/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-25 h-52 bg-gradient-to-t from-aubergine-gleam via-aubergine-gleam/72 to-transparent"
         />
 
         <div className="pointer-events-none relative z-30 mt-auto mx-auto w-full max-w-4xl px-6 pb-8 text-center sm:px-8 sm:pb-10">
-          <p className="mx-auto max-w-[46ch] text-balance text-sm leading-relaxed text-warm-ivory/92 [text-shadow:0_2px_12px_rgba(24,10,19,0.85)] sm:text-base">
+          <p className="mx-auto max-w-[46ch] text-pretty text-sm leading-relaxed text-warm-ivory/92 [text-shadow:0_2px_12px_color-mix(in_srgb,var(--aubergine-gleam)_90%,transparent)] sm:text-base">
             {summer.lead[language]}
           </p>
           <div className="pointer-events-auto mt-4 flex flex-wrap items-center justify-center gap-3">
