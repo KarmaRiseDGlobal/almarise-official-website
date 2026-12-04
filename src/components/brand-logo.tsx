@@ -1,5 +1,8 @@
 import Image from "next/image";
 
+import logoLight from "../../public/brand/almarise-d-brand-logo.png";
+import logoDark from "../../public/brand/almarise-d-brand-logo-ivory.png";
+
 export interface BrandLogoProps {
   tone?: "aubergine" | "ivory";
   priority?: boolean;
@@ -13,14 +16,8 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <Image
-      src={
-        tone === "ivory"
-          ? "/brand/almarise-d-brand-logo-ivory.png"
-          : "/brand/almarise-d-brand-logo.png"
-      }
+      src={tone === "ivory" ? logoDark : logoLight}
       alt="AlmaRise D Brand"
-      width={723}
-      height={607}
       preload={priority}
       className={className}
     />
