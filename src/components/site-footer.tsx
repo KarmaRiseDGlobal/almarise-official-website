@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { LanguageSwitchLink } from "@/components/language-switch-link";
 import { COMING_SOON_COPY, type SiteLanguage } from "@/data/coming-soon";
 import { LEGAL_ENTITY, LEGAL_NAV_LINKS, localizePath } from "@/data/legal";
 import { OFFICIAL_SOCIALS } from "@/data/socials";
@@ -116,13 +117,13 @@ export function SiteFooter({ language, currentPath = "/" }: SiteFooterProps) {
                 </a>
               </li>
               <li>
-                <Link
+                <LanguageSwitchLink
                   href={switchHref}
-                  hrefLang={isEs ? "en-GB" : "es-ES"}
+                  targetLanguage={altLanguage}
                   className="inline-flex min-h-[44px] min-w-[44px] items-center underline-offset-4 transition-colors hover:text-warm-ivory hover:underline"
                 >
                   {COMING_SOON_COPY.nav.switchLanguageLabel[language]}
-                </Link>
+                </LanguageSwitchLink>
               </li>
             </ul>
           </nav>

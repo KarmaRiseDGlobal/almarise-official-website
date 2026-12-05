@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { LanguageSwitchLink } from "@/components/language-switch-link";
 import { COMING_SOON_COPY, type SiteLanguage } from "@/data/coming-soon";
 import { localizePath } from "@/data/legal";
 
@@ -203,13 +204,13 @@ export function SiteNavbar({
             KarmaRise
           </Link>
 
-          <Link
+          <LanguageSwitchLink
             href={switchHref}
-            hrefLang={isEs ? "en-GB" : "es-ES"}
+            targetLanguage={isEs ? "en" : "es"}
             className={`ms-1 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors duration-300 ${toggleClass}`}
           >
             {navCopy.switchLanguageLabel[language]}
-          </Link>
+          </LanguageSwitchLink>
 
           <Link
             href={earlyListHref}
@@ -221,14 +222,14 @@ export function SiteNavbar({
 
         {/* Compact mobile controls (safe down to 320px without crowding logo) */}
         <div className="flex items-center gap-2 md:hidden">
-          <Link
+          <LanguageSwitchLink
             href={switchHref}
-            hrefLang={isEs ? "en-GB" : "es-ES"}
-            onClick={() => setIsMenuOpen(false)}
+            targetLanguage={isEs ? "en" : "es"}
+            onSwitch={() => setIsMenuOpen(false)}
             className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border px-3.5 text-sm font-medium transition-colors duration-300 ${toggleClass}`}
           >
             {navCopy.switchLanguageLabel[language]}
-          </Link>
+          </LanguageSwitchLink>
 
           <button
             ref={menuButtonRef}
